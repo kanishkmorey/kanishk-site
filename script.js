@@ -122,12 +122,13 @@ document.querySelectorAll('[data-pager]').forEach(function (root) {
     });
   }
 
-  // "Back to top": the page scrolls inside .scroll, not the window
+  // "Back to top": on desktop the page scrolls inside .scroll, on phones the window scrolls
   document.querySelectorAll('.to-top').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var s = document.querySelector('.scroll');
       if (s) s.scrollTo({ top: 0 });
+      window.scrollTo({ top: 0 });
     });
   });
 })();

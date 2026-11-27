@@ -19,10 +19,12 @@ html,body{margin:0;height:100%}
 body{
   font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   color:var(--text);
-  background:var(--bg) url("images/stars.svg") center/cover no-repeat fixed;
+  background:var(--bg);
   overflow:hidden;
   -webkit-font-smoothing:antialiased;
 }
+/* Star background on a fixed layer: background-attachment:fixed is broken on iOS */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("images/stars.svg") center/cover no-repeat;pointer-events:none}
 a{color:var(--accent)}
 img{max-width:100%}
 
@@ -68,9 +70,9 @@ img{max-width:100%}
 .page{flex:0 0 100%;list-style:none;margin:0;padding:0;gap:16px}
 .page.rows{display:flex;flex-direction:column}
 .page.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));grid-auto-rows:minmax(160px,auto)}
-.page li{display:flex}
+.page li{display:flex;min-width:0}
 
-.tile{flex:1 1 auto;display:flex;text-decoration:none;color:var(--accent);border:2px solid var(--accent);border-radius:14px;background:transparent;transition:background 180ms ease,color 180ms ease}
+.tile{flex:1 1 auto;min-width:0;display:flex;text-decoration:none;color:var(--accent);border:2px solid var(--accent);border-radius:14px;background:transparent;transition:background 180ms ease,color 180ms ease}
 .tile:hover,.tile:focus-visible{background:var(--accent);color:var(--bg);outline:none}
 .tile.project{flex-direction:column;justify-content:space-between;padding:22px}
 .tile.project .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em}
@@ -191,6 +193,15 @@ img{max-width:100%}
 
 @media (max-width:640px){
   :root{--inset:12px}
+  /* Phones: let the page itself scroll (no inner scroll box, address bar can collapse) */
+  html,body{height:auto}
+  html{scroll-behavior:smooth}
+  body{overflow:visible}
+  .frame{height:auto;min-height:100vh;min-height:100dvh}
+  .scroll{overflow:visible;display:flex;flex-direction:column}
+  .scroll>*{flex:1 0 auto}
+  .center{min-height:0}
+  .tile.project .stack{white-space:normal}
   .site-header{padding:12px 16px}
   .home{padding:24px 16px}
   .hero{gap:32px}
